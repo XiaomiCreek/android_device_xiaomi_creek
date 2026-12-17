@@ -27,7 +27,6 @@ pm.sleep_mode=1
 vendor.post_boot.parsed=1s
 
 # Device Information
-ro.product.marketname=Redmi 15 / POCO M7
 ro.infinity.soc=Snapdragon 685 4G
 ro.infinity.camera=50MP + 8MP
 

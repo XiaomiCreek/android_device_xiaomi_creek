@@ -16,6 +16,7 @@
 
 #include <sys/sysinfo.h>
 #include <unistd.h>
+#include <vector>
 
 #include <android-base/properties.h>
 #define _REALLY_INCLUDE_SYS__SYSTEM_PROPERTIES_H_
@@ -26,52 +27,70 @@
 
 using android::base::GetProperty;
 
-void property_override(std::string prop, std::string value) {
+namespace {
+
+const std::vector<std::string> ro_props_default_source_order = {
+    "",
+    "odm.",
+    "product.",
+    "system.",
+    "system_ext.",
+    "vendor.",
+};
+
+void property_override(const std::string& prop, const std::string& value, bool add = true) {
     auto pi = (prop_info*) __system_property_find(prop.c_str());
-    if (pi != nullptr)
+    if (pi != nullptr) {
         __system_property_update(pi, value.c_str(), value.size());
-    else
+    } else if (add) {
         __system_property_add(prop.c_str(), prop.size(), value.c_str(), value.size());
+    }
 }
 
-void load_redmi_creek() {
-    property_override("bluetooth.device.default_name", "Redmi 15");
-    property_override("ro.product.brand", "Redmi");
-    property_override("ro.product.device", "creek");
-    property_override("ro.product.manufacturer", "Xiaomi");
-    property_override("ro.product.marketname", "Redmi 15");
-    property_override("ro.product.model", "25062RN2DA");
-    property_override("ro.product.mod_device", "creek_global");
-    property_override("ro.product.name", "creek_global");
-    property_override("vendor.usb.product_string", "Redmi 15");
+void set_ro_build_prop(const std::string& prop, const std::string& value) {
+    for (const auto& source : ro_props_default_source_order) {
+        property_override("ro.product." + source + prop, value, source.empty());
+    }
 }
 
-void load_poco_creek() {
-    property_override("bluetooth.device.default_name", "POCO M7");
-    property_override("ro.product.brand", "Redmi");
-    property_override("ro.product.device", "creek_p");
-    property_override("ro.product.manufacturer", "Xiaomi");
-    property_override("ro.product.marketname", "POCO M7");
-    property_override("ro.product.model", "25062PC34G");
-    property_override("ro.product.mod_device", "creek_p_global");
-    property_override("ro.product.name", "creek_global");
-    property_override("vendor.usb.product_string", "POCO M7");
+void load_device_props(const std::string& brand, const std::string& marketname,
+                       const std::string& model, const std::string& name) {
+    set_ro_build_prop("brand", brand);
+    set_ro_build_prop("device", "creek");
+    set_ro_build_prop("manufacturer", "Xiaomi");
+    set_ro_build_prop("model", model);
+    set_ro_build_prop("name", name);
+    property_override("ro.product.marketname", marketname);
+    property_override("ro.product.odm.marketname", marketname);
+    property_override("ro.product.mod_device", name);
+    property_override("bluetooth.device.default_name", marketname);
+    property_override("vendor.usb.product_string", marketname);
 }
+
+}  // namespace
 
 void vendor_load_properties() {
     std::string sku = GetProperty("ro.boot.product.hardware.sku", "");
-    std::string hwname = GetProperty("ro.boot.hwname", "");
 
     // If bootloader didn't supply an SKU, set a safe default for ODM import
     if (sku.empty()) {
-        property_override("ro.boot.product.hardware.sku", "o19a");
+        sku = "o19a";
+        property_override("ro.boot.product.hardware.sku", sku);
     }
 
     if (access("/system/bin/recovery", F_OK) != 0) {
-        if (hwname == "creek_p") {
-            load_poco_creek();
+        if (sku == "o19ap") {
+            load_device_props("POCO", "POCO M7", "25062PC34G", "creek_p_global");
+        } else if (sku == "o19aperp") {
+            load_device_props("POCO", "POCO M7", "25062PC34E", "creek_p_eea");
+        } else if (sku == "o19ae") {
+            load_device_props("Redmi", "Redmi 15", "25062RN2DY", "creek_n_global");
+        } else if (sku == "o19aeerp") {
+            load_device_props("Redmi", "Redmi 15", "25062RN2DE", "creek_n_eea");
+        } else if (sku == "o19al") {
+            load_device_props("Redmi", "Redmi 15", "25062RN2DL", "creek_global");
         } else {
-            load_redmi_creek();
+            load_device_props("Redmi", "Redmi 15", "25062RN2DA", "creek_global");
         }
 
         // Override first api level for Play Integrity if needed

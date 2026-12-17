@@ -313,6 +313,7 @@ TARGET_PER_MGR_ENABLED                     := true
 TARGET_RECOVERY_FSTAB                      := $(DEVICE_PATH)/rootdir/etc/fstab.qcom
 TARGET_RECOVERY_PIXEL_FORMAT               := RGBX_8888
 TARGET_RECOVERY_DEVICE_MODULES             := init_creek
+$(call soong_config_set,libinit,vendor_init_lib,//$(DEVICE_PATH):init_creek)
 BOARD_EXCLUDE_KERNEL_FROM_RECOVERY_IMAGE   := true
 
 # Properties
