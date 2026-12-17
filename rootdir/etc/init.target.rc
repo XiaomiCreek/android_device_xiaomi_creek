@@ -167,6 +167,10 @@ on post-fs-data
 on early-boot
     start vendor.sensors
 
+on property:vendor.all.modules.ready=1
+    chown system system /proc/tp_gesture
+    chmod 0664 /proc/tp_gesture
+
 on boot    
     write /dev/cpuset/audio-app/cpus 4-7
     chown system system /sys/class/thermal/thermal_message/boost
@@ -199,7 +203,7 @@ on boot
 
     # DT2W
     chown system system /proc/tp_gesture
-    chmod 0644 /proc/tp_gesture
+    chmod 0664 /proc/tp_gesture
     
 #USB controller configuration
     setprop vendor.usb.rndis.func.name "gsi"
