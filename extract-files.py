@@ -100,6 +100,18 @@ blob_fixups: blob_fixups_user_type = {
     'system_ext/lib64/vendor.qti.hardware.qccsyshal@1.2-halimpl.so': blob_fixup()
         .replace_needed('libprotobuf-cpp-full.so', 'libprotobuf-cpp-full-fromvendor.so'),
 
+    # Repurpose Dolby's CPU DAP2 library (libswgamedap.so) as standard software DAP
+    # (EFFECT_TYPE_DAP / EFFECT_UUID_DAP) because creek mixes media on primary output
+    # where QDSP GEF hardware DAP parameters fail with -EINVAL.
+    'vendor/lib64/soundfx/libswdap.so': blob_fixup()
+        .call(
+            blob_fixup_replace_bytes,
+            b'\x1f\x85\xea\x12\x12\x0e\xde\x4b\xe5\xa5\x71\xf5\x65\x1e\x9f\x96'
+            b'\x34\xc3\x83\x37\xa0\xd3\x13\x4d\x4f\x87\x00\x32\xe5\xfb\x80\xe2',
+            b'\xd9\x79\xd2\x46\xe7\x9b\x3d\x45\x7c\x9d\xef\x93\x7f\x67\x55\x87'
+            b'\xda\x21\x49\x9d\x25\x82\x29\x4f\xfa\xae\x39\x53\x7a\x04\xbc\xaa',
+        ),
+
 }
 
 module = ExtractUtilsModule(
