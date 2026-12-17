@@ -97,6 +97,7 @@ PRODUCT_PACKAGES += \
 
 PRODUCT_PACKAGES += \
     audioadsprpcd \
+    DolbyAtmos \
     libsndcardparser
 
 PRODUCT_COPY_FILES += \

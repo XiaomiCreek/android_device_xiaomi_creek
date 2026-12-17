@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    android:title="@string/dolby_title">
+
+    <com.android.settingslib.widget.MainSwitchPreference
+        android:key="dolby_enabled"
+        android:title="@string/dolby_enable_title"
+        android:defaultValue="true" />
+
+    <PreferenceCategory
+        android:key="dolby_profile_category"
+        android:title="@string/dolby_profile_category">
+
+        <ListPreference
+            android:key="dolby_profile"
+            android:title="@string/dolby_profile_title"
+            android:defaultValue="0"
+            android:entries="@array/dolby_profile_entries"
+            android:entryValues="@array/dolby_profile_values"
+            android:dependency="dolby_enabled" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="dolby_enhancements_category"
+        android:title="@string/dolby_enhancements_category">
+
+        <SwitchPreferenceCompat
+            android:key="dolby_volume_leveler"
+            android:title="@string/dolby_volume_leveler_title"
+            android:summary="@string/dolby_volume_leveler_summary"
+            android:defaultValue="false"
+            android:dependency="dolby_enabled" />
+
+        <SwitchPreferenceCompat
+            android:key="dolby_dialogue_enhancer"
+            android:title="@string/dolby_dialogue_enhancer_title"
+            android:summary="@string/dolby_dialogue_enhancer_summary"
+            android:defaultValue="true"
+            android:dependency="dolby_enabled" />
+
+        <SwitchPreferenceCompat
+            android:key="dolby_bass_enhancer"
+            android:title="@string/dolby_bass_enhancer_title"
+            android:summary="@string/dolby_bass_enhancer_summary"
+            android:defaultValue="false"
+            android:dependency="dolby_enabled" />
+
+        <SwitchPreferenceCompat
+            android:key="dolby_ieq"
+            android:title="@string/dolby_ieq_title"
+            android:summary="@string/dolby_ieq_summary"
+            android:defaultValue="false"
+            android:dependency="dolby_enabled" />
+
+        <SwitchPreferenceCompat
+            android:key="dolby_virtualizer"
+            android:title="@string/dolby_virtualizer_title"
+            android:summary="@string/dolby_virtualizer_summary"
+            android:defaultValue="true"
+            android:dependency="dolby_enabled" />
+
+        <Preference
+            android:key="dolby_reset"
+            android:title="@string/dolby_reset_title"
+            android:summary="@string/dolby_reset_summary"
+            android:dependency="dolby_enabled" />
+    </PreferenceCategory>
+
+</PreferenceScreen>
