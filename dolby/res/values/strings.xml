@@ -5,7 +5,7 @@
 -->
 <resources>
     <string name="dolby_title">Dolby Atmos</string>
-    <string name="dolby_settings_title">Dolby Atmos sound effects</string>
+    <string name="dolby_settings_title">Dolby Sound effects</string>
     <string name="dolby_summary">Spatial audio profiles, equalizer, and sound enhancements</string>
     <string name="dolby_enable_title">Use Dolby Atmos</string>
     <string name="dolby_on">On</string>

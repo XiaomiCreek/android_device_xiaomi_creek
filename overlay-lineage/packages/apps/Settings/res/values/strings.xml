@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="dolby_atmos_category_title" translatable="false">Dolby Atmos</string>
+    <string name="dolby_sound_effects_title" translatable="false">Dolby Sound effects</string>
+    <string name="dolby_sound_effects_summary" translatable="false">Spatial audio profiles, equalizer, and sound enhancements</string>
+</resources>
