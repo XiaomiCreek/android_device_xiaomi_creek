@@ -6,9 +6,13 @@ genfscon sysfs /devices/platform/soc/soc:ant_check_div/wakeup/wakeup1 u:object_r
 
 # Battery & Charging Subsystem
 genfscon sysfs /class/qcom-battery/quick_charge_type u:object_r:vendor_sysfs_battery_supply:s0
+genfscon sysfs /devices/virtual/qcom-battery u:object_r:vendor_sysfs_battery_supply:s0
 genfscon sysfs /devices/platform/soc/soc:qcom,nopmi-chg u:object_r:vendor_sysfs_battery_supply:s0
 genfscon sysfs /devices/platform/soc/soc:qcom,nopmi-chg/power_supply/battery u:object_r:vendor_sysfs_battery_supply:s0
 genfscon sysfs /devices/platform/soc/soc:qcom,nopmi-chg/power_supply/usb u:object_r:vendor_sysfs_usb_supply:s0
+genfscon sysfs /devices/platform/soc/soc:lc_chg_manager u:object_r:vendor_sysfs_battery_supply:s0
+genfscon sysfs /devices/platform/soc/soc:lc_chg_manager/power_supply/battery u:object_r:vendor_sysfs_battery_supply:s0
+genfscon sysfs /devices/platform/soc/soc:lc_chg_manager/power_supply/usb u:object_r:vendor_sysfs_usb_supply:s0
 
 # Creek BMS (i2c-1 @ 0x55)
 genfscon sysfs /devices/platform/soc/4ac0000.qcom,qupv3_0_geni_se/4a84000.i2c/i2c-1/1-0055/power_supply/bms u:object_r:vendor_sysfs_battery_supply:s0
@@ -17,6 +21,8 @@ genfscon sysfs /devices/platform/soc/4ac0000.qcom,qupv3_0_geni_se/4a84000.i2c/i2
 # Battery Wakeup Nodes
 genfscon sysfs /devices/platform/soc/soc:qcom,nopmi-chg/power_supply/battery/wakeup u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/soc:qcom,nopmi-chg/power_supply/usb/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/soc:lc_chg_manager/power_supply/battery/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/soc:lc_chg_manager/power_supply/usb/wakeup u:object_r:sysfs_wakeup:s0
 
 # DT2W
 genfscon proc /tp_gesture u:object_r:proc_tp_gesture:s0
