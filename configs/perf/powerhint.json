@@ -256,7 +256,7 @@
     },
     {
       "Name": "CPUBWHystTriggerCount",
-      "Path": "/sys/devices/system/cpu/bus_dcvs/DDR/1b8e200.qcom,bwmon-ddr/hyst_trigger_count",
+      "Path": "/sys/devices/system/cpu/bus_dcvs/DDR/1b8e300.qcom,bwmon-ddr/hyst_trigger_count",
       "Values": [
         "0",
         "3"
@@ -265,7 +265,7 @@
     },
     {
       "Name": "CPUBWHistMemory",
-      "Path": "/sys/devices/system/cpu/bus_dcvs/DDR/1b8e200.qcom,bwmon-ddr/hist_memory",
+      "Path": "/sys/devices/system/cpu/bus_dcvs/DDR/1b8e300.qcom,bwmon-ddr/hist_memory",
       "Values": [
         "0",
         "20"
@@ -274,7 +274,7 @@
     },
     {
       "Name": "CPUBWHystLength",
-      "Path": "/sys/devices/system/cpu/bus_dcvs/DDR/1b8e200.qcom,bwmon-ddr/hyst_length",
+      "Path": "/sys/devices/system/cpu/bus_dcvs/DDR/1b8e300.qcom,bwmon-ddr/hyst_length",
       "Values": [
         "0",
         "10"

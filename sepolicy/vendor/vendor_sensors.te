@@ -1,0 +1,2 @@
+# Allow sscrpcd (ADSP sensor daemon) to read battery current_now under soc:lc_chg_manager
+r_dir_file(vendor_sensors, vendor_sysfs_battery_supply)
