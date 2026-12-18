@@ -68,6 +68,15 @@ PRODUCT_PACKAGES += \
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.config.low_ram=false
 
+# Dexpreopt: compile core UI apps and system_server with speed filter
+PRODUCT_DEXPREOPT_SPEED_APPS += \
+    Settings \
+    SystemUI \
+    TrebuchetQuickStep \
+    Launcher3QuickStep
+
+PRODUCT_SYSTEM_SERVER_COMPILER_FILTER := speed
+
 # Audio
 $(call soong_config_set, android_hardware_audio, run_64bit, true)
 
