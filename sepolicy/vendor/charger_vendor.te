@@ -1,5 +1,22 @@
+allow charger_vendor self:capability2 wake_alarm;
+
 r_dir_file(charger_vendor, sysfs_batteryinfo)
-r_dir_file(charger_vendor, gpu_device)
+r_dir_file(charger_vendor, vendor_sysfs_battery_supply)
+r_dir_file(charger_vendor, vendor_sysfs_usb_supply)
+allow charger_vendor {
+    vendor_sysfs_battery_supply
+    vendor_sysfs_usb_supply
+}:file w_file_perms;
+
+r_dir_file(charger_vendor, vendor_sysfs_graphics)
+allow charger_vendor sysfs_leds:dir r_dir_perms;
+allow charger_vendor sysfs_leds:file rw_file_perms;
+allow charger_vendor gpu_device:dir r_dir_perms;
+allow charger_vendor gpu_device:chr_file rw_file_perms;
+r_dir_file(charger_vendor, mnt_vendor_file)
+
+dontaudit charger_vendor device:dir r_dir_perms;
+dontaudit charger_vendor self:capability sys_admin;
 
 userdebug_or_eng(`
   permissive charger;

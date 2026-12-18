@@ -935,7 +935,6 @@ service esepmdaemon /system/vendor/bin/esepmdaemon
     group nfc
 
 on charger
-    setprop persist.sys.usb.config mass_storage
     start qcom-post-boot
 
 #add poweroffhandler

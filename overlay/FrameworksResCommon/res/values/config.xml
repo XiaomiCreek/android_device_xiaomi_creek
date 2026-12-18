@@ -236,10 +236,12 @@
     <integer name="config_defaultRefreshRateInZone">0</integer>
 
     <!-- Baseline render frame rate ceiling for DisplayModeDirector's default vote.
-         The AOSP default of 60 caps the render range at exactly the user minimum
-         when a 60 Hz floor is selected, preventing any dynamic boost above it.
-         Match the panel peak so touch/content can use the full supported range. -->
-    <integer name="config_defaultRefreshRate">144</integer>
+         Set to 0 so config_defaultPeakRefreshRate controls the default frame rate,
+         matching stock creek (120 Hz max in fpsList). -->
+    <integer name="config_defaultRefreshRate">0</integer>
+
+    <!-- Default peak refresh rate matching stock creek (120 Hz). -->
+    <integer name="config_defaultPeakRefreshRate">120</integer>
 
     <!-- Vibrator pattern for feedback about a long screen/key press -->
     <integer-array name="config_longPressVibePattern">

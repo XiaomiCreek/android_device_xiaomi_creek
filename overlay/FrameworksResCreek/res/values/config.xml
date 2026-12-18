@@ -9,26 +9,26 @@
          -2 is invalid so setting will resort to int value specified above.
          Set this to 0.0 to allow screen to go to minimal brightness.
          The user is forbidden from setting the brightness below this level. -->
-    <item name="config_screenBrightnessSettingMinimumFloat" type="dimen">0.00342131</item>
+    <item name="config_screenBrightnessSettingMinimumFloat" type="dimen">0.00170982</item>
 
     <!-- Maximum screen brightness allowed by the power manager.
          -2 is invalid so setting will resort to int value specified above.
          Set this to 1.0 for maximum brightness range.
          The user is forbidden from setting the brightness above this level. -->
-        <item name="config_screenBrightnessSettingMaximumFloat" type="dimen">1.0</item>
+    <item name="config_screenBrightnessSettingMaximumFloat" type="dimen">1.0</item>
 
     <!-- Default screen brightness setting set.
          -2 is invalid so setting will resort to int value specified above.
          Must be in the range specified by minimum and maximum. -->
-    <item name="config_screenBrightnessSettingDefaultFloat" type="dimen">0.14956012</item>
+    <item name="config_screenBrightnessSettingDefaultFloat" type="dimen">0.0747435</item>
 
     <!-- Screen brightness used to dim the screen when the user activity
          timeout expires.  May be less than the minimum allowed brightness setting
          that can be set by the user. -->
-    <item name="config_screenBrightnessDimFloat" type="dimen">0.00342131</item>
+    <item name="config_screenBrightnessDimFloat" type="dimen">0.00170982</item>
 
-    <integer name="config_autoBrightnessBrighteningLightDebounce">200</integer>
-    <integer name="config_autoBrightnessDarkeningLightDebounce">2000</integer>
+    <integer name="config_autoBrightnessBrighteningLightDebounce">1000</integer>
+    <integer name="config_autoBrightnessDarkeningLightDebounce">1000</integer>
 
     <!-- Array of light sensor lux values to define our levels for auto backlight brightness support.
          The N entries of this array define N + 1 control points as follows:
@@ -173,9 +173,9 @@
          array. The brightness values must be non-negative and non-decreasing. This must be
          overridden in platform specific overlays -->
     <array name="config_autoBrightnessDisplayValuesNits">
-        <item>3.5</item>
+        <item>6.1</item>
         <item>6.2</item>
-        <item>11.9</item>
+        <item>6.4</item>
         <item>15.2</item>
         <item>20.5</item>
         <item>26.5</item>
@@ -283,25 +283,13 @@
         <item>850</item>
     </array>
 
-    <!-- An array describing the screen's backlight values corresponding to the brightness
-         values in the config_screenBrightnessNits array.
-
-         This array should be equal in size to config_screenBrightnessBacklight. -->
+    <!-- Leave nits/backlight mapping empty (matching stock AospFrameworkResOverlay) so
+         BrightnessMappingStrategy uses the full 108-point config_autoBrightnessLcdBacklightValues
+         curve directly instead of a linear 2-point nits approximation. -->
     <integer-array name="config_screenBrightnessBacklight">
-        <item>1</item>
-        <item>4095</item>
     </integer-array>
 
-    <!-- An array of floats describing the screen brightness in nits corresponding to the backlight
-         values in the config_screenBrightnessBacklight array.  On OLED displays these  values
-         should be measured with an all white image while the display is in the fully on state.
-         Note that this value should *not* reflect the maximum brightness value for any high
-         brightness modes but only the maximum brightness value obtainable in a sustainable manner.
-
-         This array should be equal in size to config_screenBrightnessBacklight -->
     <array name="config_screenBrightnessNits">
-        <item>4.3</item>
-        <item>1000.0</item>
     </array>
 
     <!-- The nominal white coordinates, in CIE1931 XYZ color space, for Display White Balance to
@@ -316,17 +304,116 @@
     <!-- Array of output values for LCD backlight corresponding to the lux values
          in the config_autoBrightnessLevels array.  This array should have size one greater
          than the size of the config_autoBrightnessLevels array.
-         The brightness values must be between 0 and 4095 and be non-decreasing.
-         This must be overridden in platform specific overlays -->
+         The brightness values must be between 0 and 4095 and be non-decreasing. -->
     <integer-array name="config_autoBrightnessLcdBacklightValues">
-        <item>7</item>    <!-- Dark room (~3.5 nits) -->
-        <item>160</item>   <!-- Low light -->
-        <item>400</item>   <!-- Indoor ambient -->
-        <item>900</item>   <!-- Bright indoor -->
-        <item>1800</item>  <!-- Overcast outdoor -->
-        <item>2800</item>  <!-- Bright outdoor -->
-        <item>3500</item>  <!-- Direct sunlight -->
-        <item>4095</item>  <!-- Full HBM peak (~850 nits) -->
+        <item>14</item>
+        <item>20</item>
+        <item>45</item>
+        <item>63</item>
+        <item>81</item>
+        <item>107</item>
+        <item>154</item>
+        <item>211</item>
+        <item>259</item>
+        <item>289</item>
+        <item>292</item>
+        <item>292</item>
+        <item>292</item>
+        <item>295</item>
+        <item>295</item>
+        <item>298</item>
+        <item>298</item>
+        <item>298</item>
+        <item>301</item>
+        <item>301</item>
+        <item>304</item>
+        <item>307</item>
+        <item>307</item>
+        <item>307</item>
+        <item>316</item>
+        <item>322</item>
+        <item>328</item>
+        <item>334</item>
+        <item>340</item>
+        <item>345</item>
+        <item>351</item>
+        <item>354</item>
+        <item>363</item>
+        <item>366</item>
+        <item>372</item>
+        <item>381</item>
+        <item>387</item>
+        <item>390</item>
+        <item>399</item>
+        <item>404</item>
+        <item>407</item>
+        <item>416</item>
+        <item>422</item>
+        <item>428</item>
+        <item>498</item>
+        <item>573</item>
+        <item>647</item>
+        <item>720</item>
+        <item>782</item>
+        <item>864</item>
+        <item>921</item>
+        <item>965</item>
+        <item>1155</item>
+        <item>1192</item>
+        <item>1229</item>
+        <item>1266</item>
+        <item>1303</item>
+        <item>1340</item>
+        <item>1377</item>
+        <item>1414</item>
+        <item>1451</item>
+        <item>1488</item>
+        <item>1525</item>
+        <item>1561</item>
+        <item>1598</item>
+        <item>1635</item>
+        <item>1672</item>
+        <item>1709</item>
+        <item>1746</item>
+        <item>1783</item>
+        <item>1820</item>
+        <item>1857</item>
+        <item>1894</item>
+        <item>1931</item>
+        <item>1968</item>
+        <item>2005</item>
+        <item>2018</item>
+        <item>2047</item>
+        <item>2084</item>
+        <item>2135</item>
+        <item>2185</item>
+        <item>2249</item>
+        <item>2299</item>
+        <item>2363</item>
+        <item>2413</item>
+        <item>2464</item>
+        <item>2527</item>
+        <item>2578</item>
+        <item>2642</item>
+        <item>2692</item>
+        <item>2742</item>
+        <item>2806</item>
+        <item>2856</item>
+        <item>3124</item>
+        <item>3392</item>
+        <item>3659</item>
+        <item>3684</item>
+        <item>3743</item>
+        <item>3801</item>
+        <item>3860</item>
+        <item>3918</item>
+        <item>3976</item>
+        <item>4035</item>
+        <item>4095</item>
+        <item>4095</item>
+        <item>4095</item>
+        <item>4095</item>
+        <item>4095</item>
     </integer-array>
 
     <!-- Array of ambient lux threshold values. This is used for determining hysteresis constraint
