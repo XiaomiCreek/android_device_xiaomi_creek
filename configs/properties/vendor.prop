@@ -265,7 +265,7 @@ ro.vendor.apk_verity.mode=2
 vendor.gatekeeper.is_security_level_spu=0
 
 # Graphics
-debug.renderengine.backend=skiagl
+debug.renderengine.backend=skiaglthreaded
 graphics.gpu.profiler.support=true
 ro.hardware.egl=adreno
 ro.hardware.vulkan=adreno
