@@ -37,7 +37,6 @@
         <!-- Media output switcher -->
         <Preference
             android:key="media_output"
-            android:icon="@drawable/ic_media_output"
             android:title="@string/media_output_title"
             android:dialogTitle="@string/media_output_title"
             android:order="-185"
@@ -98,15 +97,6 @@
             android:order="-140"
             settings:userRestriction="no_adjust_volume"
             settings:controller="com.android.settings.notification.AlarmVolumePreferenceController"/>
-
-        <!-- Assistant volume -->
-        <com.android.settings.sound.VolumeSliderPreference
-            android:key="assistant_volume"
-            android:icon="@*android:drawable/ic_volume_voice_chat"
-            android:title="@string/assistant_volume_option_title"
-            android:order="-130"
-            settings:userRestriction="no_adjust_volume"
-            settings:controller="com.android.settings.notification.AssistantVolumePreferenceController"/>
     </com.android.settingslib.widget.UntitledPreferenceCategory>
 
     <!-- Vibrations and haptics category -->
@@ -121,22 +111,6 @@
             android:order="-90"
             settings:controller="com.android.settings.accessibility.VibrationPreferenceController"
             settings:keywords="@string/keywords_vibration"/>
-
-        <ListPreference
-            android:key="vibration_pattern"
-            android:title="@string/vibration_pattern_title"
-            android:order="-85"
-            android:entries="@array/vibration_pattern_entries"
-            android:entryValues="@array/vibration_pattern_values"/>
-
-        <!-- Custom ringtone vibration pattern preference -->
-        <Preference
-            android:key="custom_vibration_pattern"
-            android:title="@string/custom_vibration_pattern_title"
-            android:summary="@string/custom_vibration_pattern_summary"
-            android:order="-83"
-            android:fragment="com.android.settings.sound.CustomVibrationPreferenceFragment"
-            android:visibility="gone"/>
     </com.android.settingslib.widget.UntitledPreferenceCategory>
 
     <!-- Sound patterns category -->
@@ -153,16 +127,6 @@
             android:ringtoneType="ringtone"
             android:order="-120"
             settings:keywords="@string/sound_settings"/>
-
-        <!-- Phone ringtone for Slot2 -->
-        <com.android.settings.DefaultRingtonePreference
-            android:key="ringtone2"
-            android:title="@string/ringtone_title"
-            android:dialogTitle="@string/ringtone_title"
-            android:summary="@string/summary_placeholder"
-            android:ringtoneType="ringtone"
-            settings:allowDividerAbove="false"
-            android:order="-119"/>
 
         <!-- Default notification ringtone -->
         <com.android.settings.DefaultRingtonePreference
@@ -207,29 +171,6 @@
         android:order="-120"
         android:title="@string/sound_audio_category_title">
         <!-- Live Caption -110 and Now Playing -105-->
-
-        <!-- Multi Audio Focus -->
-        <org.evolution.settings.preferences.SystemSettingSwitchPreference
-            android:key="multi_audio_focus_enabled"
-            android:title="@string/multi_audio_focus_title"
-            android:summary="@string/multi_audio_focus_summary"
-            android:defaultValue="false"
-            android:order="-111"/>
-
-        <org.evolution.settings.preferences.SystemSettingSwitchPreference
-            android:key="show_app_volume"
-            android:title="@string/app_volume_title"
-            android:summary="@string/app_volume_summary"
-            android:defaultValue="false"
-            android:order="-112"/>
-
-        <!-- Volume steps -->
-        <Preference
-            android:key="volume_steps"
-            android:title="@string/volume_steps_title"
-            android:summary="@string/volume_steps_summary"
-            android:fragment="com.android.settings.sound.VolumeSteps"
-            android:order="-113"/>
 
         <!-- Spatial audio -->
         <Preference
@@ -281,8 +222,7 @@
         <!-- Custom charging sounds -->
         <lineageos.preference.LineagePartsPreference
             android:key="charging_sounds_settings"
-            android:order="-39"
-            settings:replacesKey="charging_sounds_enabled"
+            settings:replacesKey="charging_sounds"
             settings:requiresConfig="@bool/config_show_charging_sounds" />
 
         <!-- Docking sounds -->
@@ -297,18 +237,16 @@
             android:title="@string/touch_sounds_title"
             android:order="-30"/>
 
-        <!-- Screenshot sound -->
-        <org.evolution.settings.preferences.SystemSettingSwitchPreference
-            android:key="screenshot_shutter_sound"
-            android:title="@string/screenshot_shutter_sound_title"
-            android:defaultValue="1"
-            android:order="-28" />
-
         <!-- Show vibrate icon in status bar -->
         <SwitchPreferenceCompat
             android:key="vibrate_icon"
             android:title="@string/vibrate_icon_title"
             android:order="-27"/>
+
+        <SwitchPreferenceCompat
+            android:key="fingerprint_auth_vibrate"
+            android:title="@string/fingerprint_auth_vibrate_title"
+            android:order="-26"/>
 
         <!-- Dock speaker plays -->
         <DropDownPreference
@@ -329,7 +267,22 @@
             android:title="@string/emergency_tone_title"
             android:summary="%s"
             android:order="-10"/>
+            
+        <com.android.settings.preferences.SystemSettingSwitchPreference
+            android:key="screenshot_sound_enabled"
+            android:title="@string/screenshot_shutter_sound_title"
+            android:summary="@string/screenshot_shutter_sound_summary"
+            android:defaultValue="true" />
+
+        <!-- In-call vibration -->
+        <Preference
+            android:key="incall_vibration"
+            android:title="@string/incall_vibration_category_title"
+            android:order="-109"
+            android:fragment="com.android.settings.accessibility.InCallVibrationFragment" />
+
     </PreferenceCategory>
+
 
     <!-- Work profile sound category -->
     <PreferenceCategory

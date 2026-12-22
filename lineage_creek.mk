@@ -6,6 +6,9 @@
 # Inherit from AOSP product configuration
 $(call inherit-product, device/xiaomi/creek/AOSP_creek.mk)
 
+# Disable EPPE (required by AxionOS)
+TARGET_DISABLE_EPPE := true
+
 # Inherit from LineageOS common configuration
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 
