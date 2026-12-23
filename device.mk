@@ -103,7 +103,6 @@ PRODUCT_PACKAGES += \
 
 PRODUCT_PACKAGES += \
     audioadsprpcd \
-    DolbyAtmos \
     libsndcardparser
 
 PRODUCT_COPY_FILES += \
@@ -482,6 +481,8 @@ PRODUCT_PACKAGES += \
     WifiResCommon \
     WifiResCreek \
     WifiResTarget
+
+$(call inherit-product-if-exists, packages/apps/DolbyAtmos/dolby.mk)
 
 # Overlays Lineage
 DEVICE_PACKAGE_OVERLAYS += \
