@@ -49,6 +49,7 @@ int open_ts_input() {
                 if (ioctl(fd, EVIOCGNAME(sizeof(name) - 1), &name) > 0) {
                     if (strcmp(name, "fts") == 0 || strcmp(name, "goodix_ts") == 0 ||
                             strcmp(name, "NVTCapacitiveTouchScreen") == 0 ||
+                            strcmp(name, "omnivision_tcm_touch") == 0 ||
                             strcmp(name, "omnivision_tcm/touch_input") == 0)
                         break;
                 }
