@@ -703,3 +703,6 @@ PRODUCT_PACKAGES += \
 PRODUCT_VENDOR_PROPERTIES += \
     aaudio.hw_burst_min_usec=2000 \
     persist.audio.fluence.voicecall=false
+
+# Exclude vendored kernel/techpack sources from Soong Android.bp scanning
+PRODUCT_SOURCE_ROOT_DIRS += -device/xiaomi/creek-kernel/src
