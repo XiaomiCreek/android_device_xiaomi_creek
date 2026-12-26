@@ -59,10 +59,8 @@ TARGET_NO_KERNEL_OVERRIDE           := true
 #INLINE_KERNEL_BUILDING              := true
 TARGET_KERNEL_SOURCE                := $(KERNEL_PATH)/kernel-headers
 
-# Prebuilt Binary Mapping
-BOARD_KERNEL_IMAGE_NAME             := Image
-TARGET_PREBUILT_KERNEL              := $(KERNEL_PATH)/kernel
-PRODUCT_COPY_FILES                  += $(TARGET_PREBUILT_KERNEL):kernel
+# Kernel and modules, built from source
+include $(KERNEL_PATH)/kernel.mk
 
 # DTB & DTBO Staging
 BOARD_USES_DT                       := true
@@ -84,23 +82,6 @@ BOARD_KERNEL_CMDLINE := \
     bootinfo.fingerprint=$(LINEAGE_VERSION) \
     swinfo.fingerprint=$(LINEAGE_VERSION)
 
-# Modules for First Stage (Ramdisk) - Critical for mounting /system
-BOARD_VENDOR_RAMDISK_KERNEL_MODULES                := $(shell find $(KERNEL_PATH)/vendor_ramdisk -name "*.ko")
-BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD           := $(strip $(shell cat  $(KERNEL_PATH)/vendor_ramdisk/modules.load))
-BOARD_VENDOR_RAMDISK_KERNEL_MODULES_BLOCKLIST_FILE := $(KERNEL_PATH)/vendor_ramdisk/modules.blocklist
-
-# Modules for the rest of the Hardware (Vendor DLKM)
-BOARD_VENDOR_KERNEL_MODULES                        := $(shell find $(KERNEL_PATH)/vendor_dlkm -name "*.ko")
-BOARD_VENDOR_KERNEL_MODULES_LOAD                   := $(strip $(shell cat $(KERNEL_PATH)/vendor_dlkm/modules.load))
-BOARD_VENDOR_KERNEL_MODULES_BLOCKLIST_FILE         := $(KERNEL_PATH)/vendor_dlkm/modules.blocklist
-
-# Modules for the rest of the Hardware (System DLKM)
-BOARD_SYSTEM_KERNEL_MODULES                        := $(shell find $(KERNEL_PATH)/system_dlkm -name "*.ko")
-BOARD_SYSTEM_KERNEL_MODULES_LOAD                   := $(strip $(shell cat $(KERNEL_PATH)/system_dlkm/modules.load))
-BOARD_SYSTEM_KERNEL_MODULES_BLOCKLIST_FILE         := $(KERNEL_PATH)/system_dlkm/modules.blocklist
-
-# Modules for the rest of the Hardware (RECOVERY)
-BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD  := $(strip $(shell cat $(KERNEL_PATH)/vendor_ramdisk/modules.load.recovery))
 
 
 # ==============================================
